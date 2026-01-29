@@ -16,7 +16,7 @@
   },
   "functions": {
     "api/**/*.rb": {
-      "runtime": "@vercel/ruby@4.1.0",
+      "runtime": "@vercel/ruby@2.2.0",
       "maxDuration": 30
     }
   },
