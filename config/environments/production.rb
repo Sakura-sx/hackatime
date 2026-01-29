@@ -46,11 +46,21 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Replace the default in-process memory cache store with a durable alternative.
-  config.cache_store = :solid_cache_store
+  # Use solid_cache if database is available, otherwise fall back to memory store
+  # This allows the app to work in serverless environments
+  if ENV["DATABASE_URL"].present?
+    config.cache_store = :solid_cache_store
+  else
+    config.cache_store = :memory_store
+  end
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
-  config.active_job.queue_adapter = :good_job
+  # In serverless, jobs run inline; in traditional hosting, use good_job
+  if ENV["VERCEL"].present?
+    config.active_job.queue_adapter = :inline
+  else
+    config.active_job.queue_adapter = :good_job
+  end
   # config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Configure email delivery

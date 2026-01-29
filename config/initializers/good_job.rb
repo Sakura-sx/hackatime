@@ -1,3 +1,6 @@
+# Skip GoodJob configuration in serverless environments (Vercel)
+return if ENV["VERCEL"].present?
+
 Rails.application.configure do
   config.good_job.preserve_job_records = true
   config.good_job.cleanup_preserved_jobs_before_seconds_ago = 60 * 60 * 24 * 7
@@ -12,7 +15,7 @@ Rails.application.configure do
     config.good_job.execution_mode = :external # Use external execution mode in production and staging
   end
 
-  config.good_job.enable_cron = Rails.env.production?
+  config.good_job.enable_cron = Rails.env.production? && !ENV["VERCEL"].present?
 
   # https://github.com/bensheldon/good_job#configuring-your-queues
   # 12 threads total
