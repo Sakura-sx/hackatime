@@ -1,0 +1,6 @@
+# frozen_string_literal: true
+
+# This Gemfile is used by Vercel to install dependencies for the serverless function
+# It references the main Gemfile in the project root
+
+eval_gemfile File.expand_path('../Gemfile', __dir__)
